@@ -20,7 +20,7 @@ Clone the Zed2i ROS2 Package (The --recurse-submodules command essentially just 
 
 `cd ..`
 
-'sudo apt update`
+`sudo apt update`
 
 Install the required dependencies (Different thing this time)
 
