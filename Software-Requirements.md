@@ -120,4 +120,7 @@ sudo route add 192.168.10.201 enP8p1s0
 ```
 These commands should reset after a reboot of the computer/Jetson
 
+## References
+https://yavuzertugrul.com/Lidar_part_1
+https://wiki.ros.org/velodyne/Tutorials/Getting%20Started%20with%20the%20Velodyne%20VLP16
 
