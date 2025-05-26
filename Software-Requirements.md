@@ -111,4 +111,13 @@ source install/setup.bash
 ros2 launch pointcloud_to_laserscan start.launch.py
 ```
 
+## Troubleshooting
+(Not entirely sure/not tested):
+If you can see the `/velodyne_points` ROS2 topic but don't see any data coming in when running the `ros2 topic echo velodyne_points` and when running `ping 192.168.10.201` there's no response or can't be reached, try running:
+```bash
+sudo ifconfig enP8p1s0 192.168.1.100 netmask 255.255.255.0 up
+sudo route add 192.168.10.201 enP8p1s0
+```
+These commands should reset after a reboot of the computer/Jetson
+
 
