@@ -52,3 +52,63 @@ For now, the current script that is being used to do lane and pothole detection 
 ## References
 Instructions based off this [tutorial](https://www.stereolabs.com/docs/ros2)
 
+
+---
+
+# Velodyne VLP16 LiDAR (launch steps)
+
+## Physical Setup
+Connected to the LiDAR sensor itself is a interface box which power and ethernet connections will be plugged into.
+1. Plug in the power connector to the interface box
+    - LEDs within the interface box should come on immediately and after a brief delay the LiDAR sensor puck should begin spinning
+2. Plug one end of the ethernet cable into the interface box and the other into the computer (Jetson)
+
+## Software Setup
+
+### Network Manager
+On boot up, the Jetson might have the network manager disabled. To confirm, go to the network settings in Ubuntu (top right) and check to see if you can access network settings if not, run the below command
+`sudo systemctl start NetworkManager`
+
+### Driver launch
+The below commands will run the VLP16 ROS2 drivers along with the Voxel filter
+```bash
+cd ~/lidar/ros2_ws
+colcon build
+source install/setup.bash
+
+# Run the driver
+ros2 launch velodyne_driver velodyne_driver_node-VLP16-launch.py
+
+# In a separate terminal (same directory) run the pointcloud command
+source install/setup.bash
+ros2 launch velodyne_pointcloud velodyne_transform_node-VLP16-launch.py
+
+# In (another) separate terminal run the voxel filter
+source install/setup.bash
+ros2 run voxel_filter voxel_filter_node
+```
+
+To confirm the driver and point cloud commands have launched correctly:
+```bash
+# (Run the below commands in a separate terminal)
+# you should be able to see the velodyne topics after running the below command
+ros2 topic list
+
+# you should be able to see the data coming in after running the below command
+ros2 topic echo velodyne_points
+# press CTRL + C to cancel
+```
+
+Optional: to visualise the data in in rviz:
+1. In another terminal run `ros2 run rviz2 rviz2 -f velodyne`
+    - An rviz2 window should open
+2. Press `Add` in the bottom left corner of the rviz2 window and add `By topic` and add the PointCloud2 `/velodyne_voxel_filtered` topic to visualise filtered data or add `/velodyne_points` to see unfiltered data
+
+(Currently not working) convert pointcloud to laserscan
+1. In another terminal:
+```bash
+source install/setup.bash
+ros2 launch pointcloud_to_laserscan start.launch.py
+```
+
+
